@@ -1,0 +1,10 @@
+<!DOCTYPE html><html lang="ja"><head><meta charset="utf-8"><title>トラブル報告</title><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex"><meta name="theme-color" content="#0E0403"><link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="apple-touch-icon.png">
+<style>html,body{margin:0;height:100%;background:#090302;color:#FFC18A;font:20px/1.6 sans-serif}iframe{border:0;width:100%;height:100%;display:block}p{padding:24px;margin:0}</style></head><body><script>
+/* 鍵はこのファイルに書かない。最初の1回だけ末尾に #k=鍵 を付けて開くと、このタブレットに保存される */
+var APP='https://script.google.com/macros/s/AKfycbzufqVab0jrjZ1zP6hnqeml_kMccy5bCmYzIVB3y5iCj1iu342eaOxJyHAh43Q7ndvy/exec',m=location.hash.match(/k=([0-9a-f]+)/),k='';
+try{if(m){localStorage.setItem('trouble-key',m[1]);history.replaceState(null,'',location.pathname)}k=localStorage.getItem('trouble-key')||''}catch(e){}
+k=k||(m&&m[1])||'';
+if(k){var f=document.createElement('iframe');f.title='トラブル報告';f.src=APP+'?k='+k;document.body.appendChild(f)}
+else{var p=document.createElement('p');p.textContent='このページは店のタブレット専用です。最初の登録用URLで開いてください。';document.body.appendChild(p)}
+if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js');
+</script></body></html>
